@@ -1,4 +1,4 @@
-package org.example.sharemate.booking;
+package org.example.sharemate.booking.service;
 
 public class BookingServiceImpl implements BookingService {
 }
