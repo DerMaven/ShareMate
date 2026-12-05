@@ -1,6 +1,7 @@
 package org.example.sharemate.user.storage;
 
 import lombok.RequiredArgsConstructor;
+import org.example.sharemate.user.UpdateUserRequest;
 import org.example.sharemate.user.User;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -40,7 +41,7 @@ public class UserRepositoryDbImpl implements UserRepository {
     }
 
     @Override
-    public User update(User user) {
+    public User update(UpdateUserRequest request) {
         return null;
     }
 
