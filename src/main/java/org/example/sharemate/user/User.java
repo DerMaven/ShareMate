@@ -1,19 +1,18 @@
 package org.example.sharemate.user;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
-
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @RequiredArgsConstructor
 @Component
 public class User {
     private Integer id;
-    private String username;
-    private String bio;
+    private String name;
     private String email;
-    private String password;
-    private LocalDate registeredAt;
 }
