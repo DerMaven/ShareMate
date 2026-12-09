@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    @Qualifier("userInMemoryRepository")
+    @Qualifier("userDbRepository")
     private final UserRepository userRepository;
 
     @Override
