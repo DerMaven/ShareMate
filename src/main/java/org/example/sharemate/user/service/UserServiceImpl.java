@@ -1,43 +1,46 @@
 package org.example.sharemate.user.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.example.sharemate.user.User;
+import org.example.sharemate.user.UserCreateRequest;
+import org.example.sharemate.user.UserUpdateRequest;
 import org.example.sharemate.user.api.UserDto;
-import org.example.sharemate.user.api.UserMapper;
 import org.example.sharemate.user.exception.*;
 import org.example.sharemate.user.storage.UserRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
     @Qualifier("userInMemoryRepository")
     private final UserRepository userRepository;
-    private final UserMapper mapper;
 
     @Override
-    public UserDto create(UserDto dto) {
-        if (dto == null) {
+    public UserDto create(UserCreateRequest request) {
+        if (request == null) {
             throw new UserIsNullException("Тело пользователя является пустым");
         }
-        if (userRepository.getById(dto.id()) != null) {
-            throw new UserExistsException("Пользователь существует в памяти");
-        }
-        if (dto.email() == null) {
+        if (request.email() == null) {
             throw new UserNoEmailException("У пользователя нет почты");
         }
-        if (dto.name().isBlank()) {
+        if (request.name() == null) {
             throw new UserNoNameException("У пользователя нет имени");
         }
         User user = new User();
-        return userRepository.save(user);
+        Pattern emailPattern = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}$");
+        if (emailPattern.matcher(request.email()).matches() && request.email() != null) {
+            user.setEmail(request.email());
+        } else {
+            throw new InvalidUserEmailException(String.format("Пользователь ввёл неправильную почту: %s", request.email()));
+        }
+        user.setName(request.name());
+        userRepository.save(user);
+        return UserMapper.mapToDto(user);
     }
 
     @Override
@@ -46,8 +49,7 @@ public class UserServiceImpl implements UserService {
             throw new InvalidUserIdException("Указан неверный ID пользователя");
         }
         User user = userRepository.getById(id);
-        UserDto dto = mapper.mapToDto(user);
-        return dto;
+        return UserMapper.mapToDto(user);
     }
 
     @Override
@@ -59,40 +61,36 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto update(UserDto request) {
-        if (userRepository.getById(request.id()) == null) {
+    public UserDto update(Integer id, UserUpdateRequest request) {
+        if (userRepository.getById(id) == null) {
             throw new UserNotFoundException("Пользователь не найден");
         }
-        return userRepository.update(request);
+        userRepository.update(id, request);
+        return UserMapper.mapToDto(userRepository.getById(id));
     }
 
     @Override
-    public void delete(UserDto user) {
-        if (user == null) {
+    public void delete(Integer id) {
+        if (id == null) {
             throw new UserNotFoundException("Пользователь не найден");
         }
-        if (userRepository.getById(user.getId()) == null) {
+        User user = userRepository.getById(id);
+        if (user == null) {
             throw new UserNotFoundException("Пользователь не найден");
         }
         userRepository.delete(user);
     }
 
-    @Component
-    @RequiredArgsConstructor
     public static class UserMapper {
         public static UserDto mapToDto(User user) {
-            return new UserDto(
-                    user.getId(),
-                    user.getName(),
-                    user.getEmail()
-            );
-        };
-        public static User mapToEntity(UserDto dto) {
-            return new User(
-                    dto.id(),
-                    dto.name(),
-                    dto.email()
-            );
-        };
+            if (user == null) {
+                return null;
+            }
+            return UserDto.builder()
+                    .id(user.getId())
+                    .name(user.getName())
+                    .email(user.getEmail())
+                    .build();
+        }
     }
 }
