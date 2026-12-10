@@ -16,9 +16,9 @@ import java.util.regex.Pattern;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-
     @Qualifier("userDbRepository")
     private final UserRepository userRepository;
+    private static Integer idCounter = 0;
 
     @Override
     public UserDto create(UserCreateRequest request) {
@@ -38,9 +38,8 @@ public class UserServiceImpl implements UserService {
         } else {
             throw new InvalidUserEmailException(String.format("Пользователь ввёл неправильную почту: %s", request.email()));
         }
-        user.setName(request.name());
-        userRepository.save(user);
-        return UserMapper.mapToDto(user);
+         user.setName(request.name());;
+        return UserMapper.mapToDto(userRepository.save(user));
     }
 
     @Override

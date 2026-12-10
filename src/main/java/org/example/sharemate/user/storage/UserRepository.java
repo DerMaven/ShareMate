@@ -6,7 +6,7 @@ import org.example.sharemate.user.UserUpdateRequest;
 import java.util.List;
 
 public interface UserRepository {
-    void save(User user);
+    User save(User user);
     User getById(Integer id);
     List<User> getAll();
     void update(Integer id, UserUpdateRequest user);

@@ -20,14 +20,15 @@ public class UserRepositoryInMemoryImpl implements UserRepository {
     private static Integer idCounter = 0;
 
     @Override
-    public void save(User user) {
+    public User save(User user) {
         for (User existingUser : users.values()) {
             if (existingUser.getEmail().equals(user.getEmail())) {
                 throw new UserDuplicateEmailException("Пользователь с такой почтой существует");
             }
         }
-        user.setId(generateId());
-        users.put(user.getId(), user);
+        Integer id = generateId();
+        users.put(id, user);
+        return user;
     }
 
     @Override
