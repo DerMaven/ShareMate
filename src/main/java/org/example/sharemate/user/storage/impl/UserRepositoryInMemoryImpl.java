@@ -28,6 +28,7 @@ public class UserRepositoryInMemoryImpl implements UserRepository {
         }
         Integer id = generateId();
         users.put(id, user);
+        user.setId(id);
         return user;
     }
 

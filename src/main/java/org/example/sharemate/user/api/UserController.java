@@ -26,7 +26,7 @@ public class UserController {
     @GetMapping("/{id}")
     public UserDto getById(@PathVariable Integer id, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
-        return userService.getById(id);
+        return userService.getDtoById(id);
     }
 
     @GetMapping

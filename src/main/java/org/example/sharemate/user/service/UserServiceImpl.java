@@ -43,12 +43,19 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserDto getById(Integer id) {
+    public UserDto getDtoById(Integer id) {
         if (id == null) {
-            throw new InvalidUserIdException("Указан неверный ID пользователя");
+            throw new InvalidUserIdException("Указан неверный ID");
         }
         User user = userRepository.getById(id);
         return UserMapper.mapToDto(user);
+    }
+
+    public User getEntityById(Integer id) {
+        if (id == null) {
+            throw new InvalidUserIdException("Указан неверный ID");
+        }
+        return userRepository.getById(id);
     }
 
     @Override
