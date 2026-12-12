@@ -55,13 +55,13 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleUserDuplicateNameException(UserDuplicateNameException e) {
         return new ErrorResponse("Возникла ошибка дубликата имени пользователя", e.getMessage());
     }
 
     @ExceptionHandler
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleUserDuplicateEmailException(UserDuplicateEmailException e) {
         return new ErrorResponse("Возникла ошибка дубликата почты пользователя", e.getMessage());
     }
@@ -70,6 +70,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleInvalidUserIdException(InvalidUserIdException e) {
         return new ErrorResponse("Возникла ошибка неверного ID пользователя", e.getMessage());
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleInvalidUserEmailException(InvalidUserEmailException e) {
+        return new ErrorResponse("Возникла ошибка неверной почты пользователя", e.getMessage());
     }
 
     @ExceptionHandler

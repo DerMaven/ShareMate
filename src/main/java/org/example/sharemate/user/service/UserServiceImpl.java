@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    @Qualifier("userDbRepository")
+    @Qualifier("userInMemoryRepository")
     private final UserRepository userRepository;
     private static Integer idCounter = 0;
 

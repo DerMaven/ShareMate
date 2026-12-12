@@ -26,13 +26,13 @@ public class ItemServiceImpl implements ItemService {
         if (request == null) {
             throw new ItemRequestIsNullException("Тело запроса на создание вещи пустое.");
         }
-        if (request.name() == null) {
+        if (request.name() == null || request.name().isBlank()) {
             throw new ItemNoNameException("У вещи отсутствует имя");
         }
         if (request.description() == null) {
             throw new ItemNoDescriptionException("У вещи отсутствует описание");
         }
-        if (request.available() == false) {
+        if (request.available() == null) {
             throw new ItemIsNotAvailableException("Вещь не доступна");
         }
         if (sharerId == null) {

@@ -14,14 +14,14 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/items ")
+@RequestMapping("/items")
 @RequiredArgsConstructor
 public class ItemController {
 
     private final ItemService itemService;
 
     @PostMapping
-    public ItemDto create(@RequestParam Integer sharerId, ItemCreateRequest request, HttpServletRequest servletRequest) {
+    public ItemDto create(@RequestHeader(value = "X-Sharer-User-Id") Integer sharerId, @RequestBody ItemCreateRequest request, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
         return itemService.create(sharerId, request);
     }

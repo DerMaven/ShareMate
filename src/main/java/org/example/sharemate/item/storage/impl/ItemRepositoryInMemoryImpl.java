@@ -5,11 +5,13 @@ import org.example.sharemate.item.Item;
 import org.example.sharemate.item.ItemUpdateRequest;
 import org.example.sharemate.item.storage.ItemRepository;
 import org.example.sharemate.user.storage.UserRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
 import java.util.List;
 
+@Primary
 @Repository("itemInMemoryRepository")
 @RequiredArgsConstructor
 public class ItemRepositoryInMemoryImpl implements ItemRepository {

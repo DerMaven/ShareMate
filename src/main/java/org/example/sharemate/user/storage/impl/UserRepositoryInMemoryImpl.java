@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
+@Primary
 @Repository("userInMemoryRepository")
 @RequiredArgsConstructor
 public class UserRepositoryInMemoryImpl implements UserRepository {
