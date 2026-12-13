@@ -49,8 +49,20 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public ItemDto getById(Integer id) {
-        return null;
+    public ItemDto getDtoById(Integer id) {
+        if (id == null) {
+            throw new InvalidItemIdException("Указан неверный ID вещи");
+        }
+        Item item = itemRepository.getById(id);
+        return mapToDto(item);
+    }
+
+    @Override
+    public Item getEntityById(Integer id) {
+        if (id == null) {
+            throw new InvalidItemIdException("Указан неверный ID вещи");
+        }
+        return itemRepository.getById(id);
     }
 
     @Override

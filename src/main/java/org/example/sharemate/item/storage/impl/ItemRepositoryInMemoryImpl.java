@@ -28,7 +28,7 @@ public class ItemRepositoryInMemoryImpl implements ItemRepository {
 
     @Override
     public Item getById(Integer id) {
-        return null;
+        return items.get(id);
     }
 
     @Override

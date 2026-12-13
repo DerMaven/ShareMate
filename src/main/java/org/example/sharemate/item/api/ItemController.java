@@ -29,7 +29,7 @@ public class ItemController {
     @GetMapping("/{id}")
     public ItemDto getById(@PathVariable Integer id, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
-        return itemService.getById(id);
+        return itemService.getDtoById(id);
     }
 
     @GetMapping
