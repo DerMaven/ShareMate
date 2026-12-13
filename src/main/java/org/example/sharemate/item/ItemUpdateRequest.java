@@ -1,9 +1,11 @@
 package org.example.sharemate.item;
 
+import java.util.Optional;
+
 public record ItemUpdateRequest(
-        Integer id,
-        String name,
-        String description,
-        Boolean available
+        Optional<Integer> id,
+        Optional<String> name,
+        Optional<String> description,
+        Optional<Boolean> available
 ) {
 }

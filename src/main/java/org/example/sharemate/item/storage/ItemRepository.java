@@ -9,6 +9,6 @@ public interface ItemRepository {
     Item save(Item item);
     Item getById(Integer id);
     List<Item> getAll();
-    void update(Integer id, ItemUpdateRequest request);
+    Item update(Integer sharerId, Integer id, ItemUpdateRequest request);
     void delete(Item item);
 }

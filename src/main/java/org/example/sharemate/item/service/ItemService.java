@@ -11,7 +11,7 @@ public interface ItemService {
     ItemDto create(Integer sharerId, ItemCreateRequest request);
     ItemDto getDtoById(Integer id);
     Item getEntityById(Integer id);
-    List<ItemDto> getAll();
-    ItemDto update(Integer id, ItemUpdateRequest request);
+    List<ItemDto> getAll(Integer sharerId);
+    ItemDto update(Integer sharer, Integer id, ItemUpdateRequest request);
     void delete(Integer id);
 }

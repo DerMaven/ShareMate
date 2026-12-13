@@ -33,12 +33,12 @@ public class ItemRepositoryInMemoryImpl implements ItemRepository {
 
     @Override
     public List<Item> getAll() {
-        return List.of();
+        return items.values().stream().toList();
     }
 
     @Override
-    public void update(Integer id, ItemUpdateRequest request) {
-
+    public Item update(Integer sharerId, Integer id, ItemUpdateRequest request) {
+        return null;
     }
 
     @Override

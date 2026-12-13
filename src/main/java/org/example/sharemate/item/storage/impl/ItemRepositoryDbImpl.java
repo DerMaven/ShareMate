@@ -27,8 +27,8 @@ public class ItemRepositoryDbImpl implements ItemRepository {
     }
 
     @Override
-    public void update(Integer id, ItemUpdateRequest request) {
-
+    public Item update(Integer sharerId, Integer id, ItemUpdateRequest request) {
+        return null;
     }
 
     @Override

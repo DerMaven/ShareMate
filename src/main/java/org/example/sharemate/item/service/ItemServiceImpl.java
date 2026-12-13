@@ -8,11 +8,14 @@ import org.example.sharemate.item.api.ItemDto;
 import org.example.sharemate.item.exception.*;
 import org.example.sharemate.item.storage.ItemRepository;
 import org.example.sharemate.user.User;
+import org.example.sharemate.user.exception.InvalidUserIdException;
 import org.example.sharemate.user.service.UserService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -66,13 +69,25 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public List<ItemDto> getAll() {
-        return List.of();
+    public List<ItemDto> getAll(Integer sharerId) {
+        List<Item> allList = itemRepository.getAll();
+        return allList.stream()
+                .filter(i -> Objects.equals(i.getOwner().getId(), sharerId))
+                .map(this::mapToDto)
+                .sorted()
+                .toList();
     }
 
     @Override
-    public ItemDto update(Integer id, ItemUpdateRequest request) {
-        return null;
+    public ItemDto update(Integer sharerId, Integer id, ItemUpdateRequest request) {
+        if (sharerId == null) {
+            throw new InvalidUserIdException("Не указан ID пользователя");
+        }
+        if (id == null) {
+            throw new InvalidItemIdException("Не указан ID вещи");
+        }
+        Item item = itemRepository.update(sharerId, id, request);
+        return mapToDto(item);
     }
 
     @Override

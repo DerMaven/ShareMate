@@ -33,15 +33,15 @@ public class ItemController {
     }
 
     @GetMapping
-    public List<ItemDto> getAll(HttpServletRequest servletRequest) {
+    public List<ItemDto> getAll(@RequestHeader(value = "X-Sharer-User-Id") Integer sharerId, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
-        return itemService.getAll();
+        return itemService.getAll(sharerId);
     }
 
     @PatchMapping("/{id}")
-    public ItemDto update(@PathVariable Integer id, @RequestBody ItemUpdateRequest request, HttpServletRequest servletRequest) {
+    public ItemDto update(@RequestHeader(value = "X-Sharer-User-Id") Integer sharerId, @PathVariable Integer id, @RequestBody ItemUpdateRequest request, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
-        return itemService.update(id, request);
+        return itemService.update(sharerId, id, request);
     }
 
     @DeleteMapping("/{id}")
