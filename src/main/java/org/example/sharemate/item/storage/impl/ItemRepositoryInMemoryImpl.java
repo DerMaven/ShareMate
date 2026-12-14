@@ -6,6 +6,7 @@ import org.example.sharemate.item.ItemUpdateRequest;
 import org.example.sharemate.item.exception.InvalidItemSharerIdException;
 import org.example.sharemate.item.exception.ItemIdIsNotEqualToRequestIdException;
 import org.example.sharemate.item.exception.ItemNoNameException;
+import org.example.sharemate.item.exception.SearchQueryIsEmptyException;
 import org.example.sharemate.item.storage.ItemRepository;
 import org.example.sharemate.user.storage.UserRepository;
 import org.springframework.context.annotation.Primary;
@@ -66,11 +67,6 @@ public class ItemRepositoryInMemoryImpl implements ItemRepository {
         }
         items.put(item.getId(), item);
         return items.get(id);
-    }
-
-    @Override
-    public void delete(Item item) {
-
     }
 
     private Integer generateId() {

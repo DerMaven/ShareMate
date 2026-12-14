@@ -10,5 +10,4 @@ public interface ItemRepository {
     Item getById(Integer id);
     List<Item> getAll();
     Item update(Integer sharerId, Integer id, ItemUpdateRequest request);
-    void delete(Item item);
 }

@@ -30,9 +30,4 @@ public class ItemRepositoryDbImpl implements ItemRepository {
     public Item update(Integer sharerId, Integer id, ItemUpdateRequest request) {
         return null;
     }
-
-    @Override
-    public void delete(Item item) {
-
-    }
 }

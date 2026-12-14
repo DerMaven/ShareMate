@@ -6,8 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.sharemate.item.ItemCreateRequest;
 import org.example.sharemate.item.ItemUpdateRequest;
 import org.example.sharemate.item.service.ItemService;
-import org.example.sharemate.user.UserUpdateRequest;
-import org.example.sharemate.user.api.UserDto;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,6 +34,12 @@ public class ItemController {
     public List<ItemDto> getAll(@RequestHeader(value = "X-Sharer-User-Id") Integer sharerId, HttpServletRequest servletRequest) {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
         return itemService.getAll(sharerId);
+    }
+
+    @GetMapping("/search")
+    public List<ItemDto> search(@RequestParam String text, HttpServletRequest servletRequest) {
+        log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
+        return itemService.search(text);
     }
 
     @PatchMapping("/{id}")
