@@ -61,14 +61,6 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public Item getEntityById(Integer id) {
-        if (id == null) {
-            throw new InvalidItemIdException("Указан неверный ID вещи");
-        }
-        return itemRepository.getById(id);
-    }
-
-    @Override
     public List<ItemDto> search(String text) {
         if (text == null || text.isBlank()) {
             return List.of();
@@ -108,11 +100,6 @@ public class ItemServiceImpl implements ItemService {
         }
         Item item = itemRepository.update(sharerId, id, request);
         return mapToDto(item);
-    }
-
-    @Override
-    public void delete(Integer id) {
-
     }
 
     private ItemDto mapToDto(Item item) {

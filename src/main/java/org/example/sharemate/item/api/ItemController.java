@@ -47,10 +47,4 @@ public class ItemController {
         log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
         return itemService.update(sharerId, id, request);
     }
-
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Integer id, HttpServletRequest servletRequest) {
-        log.info("Выполнен запрос по эндпоинту: '{} {}', Строка параметров запроса: '{}'", servletRequest.getMethod(), servletRequest.getRequestURI(), servletRequest.getQueryString());
-        itemService.delete(id);
-    }
 }
