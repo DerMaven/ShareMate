@@ -19,6 +19,7 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.regex.Pattern;
 
+@Primary
 @Repository("userDbRepository")
 @RequiredArgsConstructor
 public class UserRepositoryDbImpl implements UserRepository {

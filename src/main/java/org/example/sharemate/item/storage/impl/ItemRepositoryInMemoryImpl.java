@@ -6,9 +6,7 @@ import org.example.sharemate.item.ItemUpdateRequest;
 import org.example.sharemate.item.exception.InvalidItemSharerIdException;
 import org.example.sharemate.item.exception.ItemIdIsNotEqualToRequestIdException;
 import org.example.sharemate.item.exception.ItemNoNameException;
-import org.example.sharemate.item.exception.SearchQueryIsEmptyException;
 import org.example.sharemate.item.storage.ItemRepository;
-import org.example.sharemate.user.storage.UserRepository;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
@@ -16,7 +14,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-@Primary
 @Repository("itemInMemoryRepository")
 @RequiredArgsConstructor
 public class ItemRepositoryInMemoryImpl implements ItemRepository {

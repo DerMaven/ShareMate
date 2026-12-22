@@ -5,7 +5,6 @@ import org.example.sharemate.user.UserUpdateRequest;
 import org.example.sharemate.user.exception.*;
 import org.example.sharemate.user.User;
 import org.example.sharemate.user.storage.UserRepository;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
@@ -13,7 +12,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-@Primary
 @Repository("userInMemoryRepository")
 @RequiredArgsConstructor
 public class UserRepositoryInMemoryImpl implements UserRepository {

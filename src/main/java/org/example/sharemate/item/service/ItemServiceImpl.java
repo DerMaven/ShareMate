@@ -21,7 +21,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ItemServiceImpl implements ItemService {
     private final UserService userService;
-    @Qualifier("itemInMemoryRepository")
+    @Qualifier("itemDbRepository")
     private final ItemRepository itemRepository;
 
     @Override

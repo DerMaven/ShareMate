@@ -1,12 +1,14 @@
 package org.example.sharemate.item;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.example.sharemate.user.User;
 import org.springframework.stereotype.Component;
 
 @Data
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
 @Component
 public class Item {
     private Integer id;
